@@ -145,42 +145,73 @@
     </article>
   </main>
   <script>
-    // موعد المناسبة: 15 يناير 2027 الساعة 6 مساءً بتوقيت القاهرة
-    const eventDate = new Date("2027-01-15T18:00:00+02:00").getTime();
-    const ids = ["days","hours","minutes","seconds"];
-    function updateCountdown(){
-      const distance = eventDate - Date.now();
-      if(distance <= 0){
-        document.getElementById("countdown").innerHTML = '<div class="timebox" style="direction:rtl"><b style="font-size:19px">بدأت فرحتنا</b><span>أهلًا وسهلًا بكم</span></div>';
-        return;
-      }
-      const values = [
-        Math.floor(distance / 86400000),
-        Math.floor((distance % 86400000) / 3600000),
-        Math.floor((distance % 3600000) / 60000),
-        Math.floor((distance % 60000) / 1000)
-      ];
-      ids.forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,"0"));
-    }
-    updateCountdown();
-    setInterval(updateCountdown,1000);
+    // موعد المناسبة: 15 يناير 2027 الساعة 4 مساءً بتوقيت القاهرة
+    const eventDate = new Date("2027-01-15T16:00:00+02:00").getTime();
 
-    document.getElementById("calendarBtn").addEventListener("click",()=>{
-      const ics = [
-        "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invitation//AR",
-        "BEGIN:VEVENT","UID:nikah-eid-20270115@example.com",
-        "DTSTAMP:20261212T000000Z","DTSTART:20270115T160000Z",
-        "DTEND:20270115T180000Z",
-        "SUMMARY:عقد قران محمد واسماء",
-        "LOCATION:قاعة السلام بمسجد الحافظ",
-        "DESCRIPTION:يسعدنا حضوركم ومشاركتنا فرحتنا.",
-        "END:VEVENT","END:VCALENDAR"
-      ].join("\r\n");
-      const blob = new Blob([ics],{type:"text/calendar;charset=utf-8"});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");a.href=url;a.download="دعوة-عقد-القران.ics";
-      document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    const ids = ["days", "hours", "minutes", "seconds"];
+
+    function updateCountdown() {
+        const distance = eventDate - Date.now();
+
+        if (distance <= 0) {
+            document.getElementById("countdown").innerHTML =
+                '<div class="timebox" style="direction:rtl"><b style="font-size:19px">بدأت فرحتنا</b><span>أهلًا وسهلًا بكم</span></div>';
+            return;
+        }
+
+        const values = [
+            Math.floor(distance / 86400000),
+            Math.floor((distance % 86400000) / 3600000),
+            Math.floor((distance % 3600000) / 60000),
+            Math.floor((distance % 60000) / 1000)
+        ];
+
+        ids.forEach((id, i) => {
+            document.getElementById(id).textContent =
+                String(values[i]).padStart(2, "0");
+        });
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+
+    // Add event to calendar
+    document.getElementById("calendarBtn").addEventListener("click", function () {
+
+        const ics = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "CALSCALE:GREGORIAN",
+            "PRODID:-//Wedding Invitation//AR",
+            "BEGIN:VEVENT",
+            "UID:nikah-eid-20270115@example.com",
+            "DTSTAMP:20261222T000000Z",
+            "DTSTART:20270115T140000Z",
+            "DTEND:20270115T160000Z",
+            "SUMMARY:عقد قران محمد واسماء",
+            "LOCATION:قاعة السلام بمسجد الحافظ",
+            "DESCRIPTION:يسعدنا حضوركم ومشاركتنا فرحتنا.",
+            "END:VEVENT",
+            "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob(
+            [ics],
+            { type: "text/calendar;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "دعوة-عقد-القران.ics";
+
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
-  </script>
-</body>
+</script></body>
 </html>
